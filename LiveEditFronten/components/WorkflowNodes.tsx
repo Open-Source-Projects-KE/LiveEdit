@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { Handle, Position, NodeProps } from '@xyflow/react';
+import { Handle, Position, NodeProps, type Node } from '@xyflow/react';
 
-interface NodeData {
+type NodeData = {
   label?: string;
   fileType?: string;
   fileName?: string;
@@ -13,10 +13,10 @@ interface NodeData {
   videoUrl?: string;
   uploadPrompt?: string;
   [key: string]: any;
-}
+};
 
 // Upload Node (Rectangle) - for videos, photos, audio
-export const UploadNode: React.FC<NodeProps<NodeData>> = ({ data, selected }) => {
+export const UploadNode: React.FC<NodeProps<Node<NodeData>>> = ({ data, selected }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [localFile, setLocalFile] = useState<File | null>(data.videoFile || null);
   const [localPrompt, setLocalPrompt] = useState(data.uploadPrompt || '');
@@ -125,7 +125,7 @@ export const UploadNode: React.FC<NodeProps<NodeData>> = ({ data, selected }) =>
 };
 
 // Start/Stop Node (Circle)
-export const StartStopNode: React.FC<NodeProps<NodeData>> = ({ data, selected }) => {
+export const StartStopNode: React.FC<NodeProps<Node<NodeData>>> = ({ data, selected }) => {
   const isStart = data.nodeType === 'start';
   
   return (
@@ -157,7 +157,7 @@ export const StartStopNode: React.FC<NodeProps<NodeData>> = ({ data, selected })
 };
 
 // Prompt Node (Parallelogram) - for transitions, backgrounds, colors, filters
-export const PromptNode: React.FC<NodeProps<NodeData>> = ({ data, selected }) => {
+export const PromptNode: React.FC<NodeProps<Node<NodeData>>> = ({ data, selected }) => {
   return (
     <div className="relative" style={{ minWidth: '180px' }}>
       <Handle 
@@ -202,7 +202,7 @@ export const PromptNode: React.FC<NodeProps<NodeData>> = ({ data, selected }) =>
 };
 
 // Process Node (Diamond) - for decision points
-export const ProcessNode: React.FC<NodeProps<NodeData>> = ({ data, selected }) => {
+export const ProcessNode: React.FC<NodeProps<Node<NodeData>>> = ({ data, selected }) => {
   return (
     <div className="relative" style={{ width: '120px', height: '120px' }}>
       <Handle 
