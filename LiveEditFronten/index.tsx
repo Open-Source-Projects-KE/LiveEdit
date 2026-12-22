@@ -6,6 +6,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { LogtoProvider } from '@logto/react';
 import LogtoCallback from './components/LogtoCallback';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -23,6 +24,7 @@ const logtoConfig = {
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
+    <ErrorBoundary>
     {(endpoint && appId) || isE2eMode ? (
       <LogtoProvider config={logtoConfig}>
         <ThemeProvider>
@@ -36,5 +38,6 @@ root.render(
         <p>Configure VITE_LOGTO_ENDPOINT and VITE_LOGTO_APP_ID to enable Google sign-in.</p>
       </div>
     )}
+    </ErrorBoundary>
   </React.StrictMode>
 );
