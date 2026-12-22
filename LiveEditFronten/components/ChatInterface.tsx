@@ -433,9 +433,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ onAddAsset }) => {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
+              aria-label="Attach image or video"
               className="w-12 h-full flex items-center justify-center text-neutral-600 hover:text-white transition-all border-r border-neutral-800"
             >
-              <i className="fas fa-plus"></i>
+              <i className="fas fa-plus" aria-hidden="true"></i>
             </button>
             <input
               type="file"
@@ -454,9 +455,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ onAddAsset }) => {
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
+              aria-label="Send message"
               className="w-16 h-full flex items-center justify-center text-[#00ff41] disabled:text-neutral-800 transition-all border-l border-neutral-800 hover:bg-[#222]"
             >
-              <i className="fas fa-arrow-right"></i>
+              <i className="fas fa-arrow-right" aria-hidden="true"></i>
             </button>
           </form>
           {uploadHint && (
